@@ -4,10 +4,12 @@ import com.example.uber.demo.dtos.ReviewDto;
 import com.example.uber.demo.models.Booking;
 import com.example.uber.demo.models.Review;
 import com.example.uber.demo.repository.ReviewRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
+@Service
 public class ReviewService {
 
     private ReviewRepository reviewRepository;

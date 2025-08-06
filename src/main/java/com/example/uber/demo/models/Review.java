@@ -11,6 +11,7 @@ import lombok.*;
 @AllArgsConstructor
 @Builder
 @Inheritance(strategy = InheritanceType.JOINED)
+@Table(name = "booking_review")
 public class Review extends BaseModel{
 
     @Column(nullable = false)

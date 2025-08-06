@@ -13,5 +13,5 @@ public class PassengerReview extends Review{
     private String passengerComment;
 
     @Column(nullable = false)
-    private int passengerRating;
+    private String passengerRating;
 }

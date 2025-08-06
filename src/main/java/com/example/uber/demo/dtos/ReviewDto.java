@@ -1,6 +1,7 @@
 package com.example.uber.demo.dtos;
 
 
+import com.example.uber.demo.models.Passenger;
 import com.example.uber.demo.models.Review;
 import lombok.*;
 import org.springframework.stereotype.Component;
@@ -42,5 +43,6 @@ public class ReviewDto {
         reviewDto.setContent(review.getContent());
         return  reviewDto;
     }
+
 
 }

@@ -8,8 +8,8 @@ CREATE TABLE IF NOT EXISTS booking
     start_time     datetime NULL,
     end_time       datetime NULL,
     total_distance BIGINT NULL,
-    driver_id      BIGINT NULL,
-    passenger_id   BIGINT NULL,
+    driver_id      BIGINT NOT NULL,
+    passenger_id   BIGINT NOT NULL,
     CONSTRAINT pk_booking PRIMARY KEY (id)
 );
 
@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS  booking_review
     updated_at datetime     NOT NULL,
     content    VARCHAR(255) NOT NULL,
     rating DOUBLE NULL,
+    booking_id BIGINT NOT NULL,
     CONSTRAINT pk_booking_review PRIMARY KEY (id)
 );
 
@@ -45,7 +46,7 @@ CREATE TABLE passenger
 CREATE TABLE passenger_review
 (
     id                       BIGINT       NOT NULL,
-    passenger_review_content VARCHAR(255) NOT NULL,
+    passenger_comment VARCHAR(255) NOT NULL,
     passenger_rating         VARCHAR(255) NOT NULL,
     CONSTRAINT pk_passengerreview PRIMARY KEY (id)
 );
@@ -61,6 +62,9 @@ ALTER TABLE booking
 
 ALTER TABLE booking
     ADD CONSTRAINT FK_BOOKING_ON_REVIEW FOREIGN KEY (review_id) REFERENCES booking_review (id);
+
+ALTER TABLE booking_review
+    ADD CONSTRAINT FK_BOOKING_REVIEW_ON_BOOKING FOREIGN KEY (booking_id) REFERENCES booking (id);
 
 ALTER TABLE passenger_review
     ADD CONSTRAINT FK_PASSENGERREVIEW_ON_ID FOREIGN KEY (id) REFERENCES booking_review (id);
